@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "components.html" import still with context %}
+{% block body %}
+<div class="page-grid">
+ <aside class="register">
+  <p class="kicker">The collection</p>
+  <nav aria-label="Project notes">
+  {% for key,name in [('brief','The original brief'),('production','Production notes'),('credits','Sources & credits'),('screening-room','The screening room'),('after','After the film')] %}
+  <a {% if key==slug %}aria-current="page" {% endif %}href="../{{ key }}/index.html">{{ name }}</a>
+  {% endfor %}
+  </nav>
+  <a class="paper-link" href="{{ repo }}">Source on GitHub ↗</a>
+ </aside>
+ <article class="story-text document">
+  <p class="kicker">{{ title }} &nbsp; / &nbsp; Six Feet of Summer</p>
+  {% if slug=='brief' %}{{ still('invitation','The original concept painting. This is the invitation that preceded production.') }}{{ source('HANDOFF.md')|safe }}
+  {% elif slug=='production' %}
+   <h1>How long did it take?</h1>
+   <p class="deck">About five hours of active work, from the invitation to the checked viewing print.</p>
+   <div class="time-map" role="img" aria-label="Of six hours and forty-three minutes, about five hours and six minutes were active work. About one hour and thirty-seven minutes were waiting or paused. Rendering overlapped with active work.">
+    <div><span>09:49</span><span>13 December 2026</span><span>16:32</span></div>
+    <div class="bar-track"><span style="width:75.93%">5 h 06 active</span><span>1 h 37</span></div>
+    <p class="small">Active work and time set aside for the GPU, grouped by duration.</p>
+    <div class="bar-track sub"><span style="width:18.35%"></span><span style="width:9.93%"></span></div>
+    <p class="small">1 h 14 of final frames &nbsp; · &nbsp; 40 minutes of tests and other exposures</p>
+   </div>
+   <h2>Inside the render log</h2>
+   <p>Each mark below represents a shot in order. The height is the average time to expose one finished frame. Select a mark for the corresponding camera.</p>
+   <div class="exposures">{% for c in cameras %}{% set avg=c.render_ms/(c.last-c.first+1)/1000 %}
+    <a href="../camera-book/index.html#{{ c.slug }}" aria-label="{{ c.title }} · {{ '%.3f'|format(avg) }} seconds per frame" title="{{ c.title }} · {{ '%.3f'|format(avg) }} s/frame" style="--seconds:{{ '%.4f'|format(avg) }}"></a>
+   {% endfor %}</div>
+   <div class="tools links"><a href="../records/exposures.csv" download>6,410 exposures ↓</a><a href="../records/archive.csv" download>Archive register ↓</a><a href="../records/cameras.json" download>Camera measurements ↓</a><a href="../records/harrison.csv" download>Music cues ↓</a></div>
+   {{ source('PRODUCTION.md')|safe }}
+  {% else %}{{ source('CREDITS.md')|safe }}{% endif %}
+ </article>
+</div>
+{% endblock %}

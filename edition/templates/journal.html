@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% from "components.html" import hero,still,comparison,workprint with context %}
+{% block body %}
+{% set entries=after if slug else diary %}
+{% if not slug %}{{ hero() }}{% endif %}
+<div class="page-grid">
+ <aside class="register">
+  <details open>
+    <summary class="kicker">{{ 'The ending' if slug else 'In the journal' }}</summary>
+    <nav aria-label="Chapter index">
+    {% for item in entries %}<a href="#{{ item.slug }}"><time>{{ item.time }}</time><span>{{ item.title }}</span></a>{% endfor %}
+    </nav>
+  </details>
+  <a class="paper-link" href="{{ root }}print/{{ pdfs.field }}">Read the diary as a PDF ↗</a>
+  <a class="paper-link" href="{{ root }}{{ 'index.html' if slug else 'after/index.html' }}">{{ '← Back to the journal' if slug else 'After the film →' }}</a>
+ </aside>
+ <article class="story-text">
+  {% if not slug %}
+  <div class="lead">
+    <p class="kicker">Blender short &nbsp; · &nbsp; 3 minutes &nbsp; · &nbsp; Stereo &nbsp; · &nbsp; No&nbsp;dialogue</p>
+    <p class="deck">{{ lede }}</p>
+    <p class="small">Antonio Vivaldi &nbsp; · &nbsp; <i>Summer</i>, RV 315 &nbsp; · &nbsp; III. Presto &nbsp; / &nbsp; <a href="credits/index.html#music">John Harrison, violin</a></p>
+  </div>
+  <div class="rule"></div>
+  <h2 class="book-title">A storm at wing height</h2>
+  <p class="byline">{{ byline }}</p>
+  <p class="drop-cap">{{ opening }}</p>
+  <blockquote>“{{ prompt }}”<cite>DataRelic &nbsp; / &nbsp; <a href="brief/index.html">The original brief</a></cite></blockquote>
+  {% else %}
+  <p class="kicker">After the film &nbsp; / &nbsp; Contains the ending</p>
+  <h1 class="book-title">The other end of the bench</h1>
+  <p class="byline">Four entries from the studio · 13 December 2026</p>
+  <p class="deck">I needed the end of the flight before I could make the beginning. Even then I was one bee short.</p>
+  <a class="text-link" href="{{ youtube }}" data-film="feature">Watch first &nbsp; ▶</a>
+  {% endif %}
+  {% for item in entries %}
+  <section class="entry" id="{{ item.slug }}">
+   <p class="entry-label"><time>{{ item.time }}</time><span></span>{{ '%02d'|format(loop.index) }}</p>
+   <h2>{{ item.title }}</h2>
+   <p>{{ item.paragraphs[0] }}</p>
+   {% if item.kind=='compare' %}
+    {{ comparison(item.photos[0],item.photos[1],item.caption,item.title) }}
+   {% elif item.kind=='film' %}
+    {{ workprint(item.cue.split('/')[1],item.caption) }}
+   {% elif item.kind=='plate' %}
+    {{ still(item.photos[0],item.caption) }}
+   {% else %}
+    <figure class="sequence {{ item.kind }}">
+     <div>
+     {% for name in item.photos %}
+     <a data-photo href="{{ root }}{{ picture(name) }}"><img src="{{ root }}{{ picture(name) }}" loading="lazy" width="616" height="280" alt="{{ alt(name) }}">
+     {% if item.kind=='beats' %}<span>{{ ['G','F','E♭','D'][loop.index0] }}</span>{% endif %}</a>{% endfor %}
+     </div>
+     <figcaption>{{ item.caption }}</figcaption>
+    </figure>
+   {% endif %}
+   {% for p in item.paragraphs[1:] %}<p>{{ p }}</p>{% endfor %}
+   {% if item.slug=='tea' %}
+    <div class="answer">
+     <p class="kicker">Listen for the answer</p>
+     <p>Play the two phrases alone or together. I’ve brought the quiet drops forward to meet the strings. The lights mark the four attacks.</p>
+     <div class="drops" aria-hidden="true">{% for n in ['G','F','E♭','D'] %}<span>{{ n }}</span>{% endfor %}</div>
+     <div class="tools">{% for k,n in [('strings','Strings'),('china','Raindrops'),('both','Together')] %}<button class="chip" data-duet="{{ k }}">{{ n }}</button>{% endfor %}</div>
+     <p class="small" id="duet-state" role="status"></p>
+    </div>
+   {% endif %}
+   {% if item.slug=='four' %}{{ workprint('flight','First Flight, the original opening in three shots with sound.') }}{% endif %}
+   {% if item.cue or item.slug in moments %}
+   <div class="tools entry-links">
+    {% if item.slug in moments %}
+    {% set t,stamp=moments[item.slug] %}
+    <a class="moment" data-film="feature" data-at="{{ t }}" href="{{ youtube }}?t={{ t }}"><span class="play-mark"></span>Watch from {{ stamp }}</a>
+    {% endif %}
+    {% if item.cue.startswith('camera/') %}<a class="text-link" href="{{ root }}camera-book/index.html#{{ item.cue.split('/')[1] }}">Compare model and photograph &nbsp; →</a>
+    {% elif item.cue.startswith('listen/') %}<a class="text-link" href="{{ root }}listen/index.html#{{ item.cue.split('/')[1] }}">Hear this passage &nbsp; →</a>
+    {% elif item.slug=='four' %}<a class="text-link" href="{{ root }}listen/index.html#towers">Follow all four notes &nbsp; →</a>
+    {% endif %}
+   </div>
+   {% endif %}
+  </section>
+  {% endfor %}
+  <div class="end-note">
+   <img src="{{ root }}art/bee.png" alt="" loading="lazy" width="90" height="47">
+   {% if slug %}
+   <h2>Back to the flower</h2><p>Now watch the first four seconds again.</p>
+   {% else %}
+   <h2>Have you seen her home?</h2><p>The last four entries give away the ending.</p>
+   {% endif %}
+   <div class="tools"><a class="ticket" data-film="feature" href="{{ youtube }}"><span class="play-mark"></span>Play film <span class="duration">3:00</span></a>
+   <a href="{{ root }}{{ 'screening-room/index.html' if slug else 'after/index.html' }}">{{ 'Visit the archive' if slug else 'Read the ending' }} →</a></div>
+  </div>
+ </article>
+</div>
+{% endblock %}
+{% block head %}{% if slug %}<script defer src="../ui/answer.js"></script><script defer src="../ui/roll.js"></script><script defer src="../ui/duet.js"></script>{% endif %}{% endblock %}

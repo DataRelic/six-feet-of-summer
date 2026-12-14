@@ -1,0 +1,6 @@
+# Host Python 3.13. Blender uses its bundled Python and NumPy.
+numpy==2.4.4
+scipy==1.18.0
+soundfile==0.14.0
+Pillow==12.2.0
+pycairo==1.29.0

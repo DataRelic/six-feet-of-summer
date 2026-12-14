@@ -1,0 +1,1 @@
+window.summerAnswer = {"roll":16,"sha256":["2b55b3a9e6900516e0b85db8f6768ed4918b07dc4f159ba2ea163e21d8dd37ad","0bf98fca5a1b371d8d30b8f188d739dd4e7aadf6955fa0fbfe0973097fa0e503"],"attacks":[0.25,1.37,2.46,3.53],"samples":216000};

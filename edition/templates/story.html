@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block colour %}night{% endblock %}
+{% block head %}<script defer src="../ui/story.js"></script>{% endblock %}
+{% block body %}
+<div class="album wide-page">
+ <div class="album-head">
+ <h1>The picture story</h1>
+ <div class="tools"><a href="../print/{{ pdfs.story }}" type="application/pdf">Read the PDF ↗</a><button class="chip" data-film="feature">Play film</button></div>
+ </div>
+ <div class="story-pages" aria-label="Fourteen pictures" aria-roledescription="storybook" tabindex="0">
+ {% for slug,words,desc in story %}
+  <figure id="page-{{ loop.index }}">
+    <a data-photo href="../{{ picture(slug) }}"><img alt="{{ desc }}" src="../{{ picture(slug) }}" width="1232" height="560"{% if loop.index>1 %} loading="lazy"{% endif %}></a>
+    <figcaption>{{ words }}</figcaption>
+  </figure>
+ {% endfor %}
+ </div>
+ <nav class="story-nav" aria-label="Turn pages" hidden>
+  <button id="page-back" class="arrow" aria-label="Previous picture">←</button>
+  <div class="page-positions">{% for item in story %}<a href="#page-{{ loop.index }}" aria-label="Picture {{ loop.index }}"></a>{% endfor %}</div>
+  <span class="figure-no" role="status"></span>
+  <button id="page-next" class="arrow" aria-label="Next picture">→</button>
+ </nav>
+ <div class="story-tail"><span>Words and pictures by Astra</span><a href="../after/index.html">How the story ends &nbsp; →</a></div>
+</div>
+{% endblock %}

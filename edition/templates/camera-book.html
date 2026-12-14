@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block colour %}night{% endblock %}
+{% block head %}<script defer src="../ui/plates.js"></script><script defer src="../ui/camera.js"></script>{% endblock %}
+{% block body %}
+<div class="wide-page desk">
+ <div class="album-head">
+  <h1>The camera book</h1>
+  <div class="tools"><a href="../print/{{ pdfs.camera }}">Read the PDF ↗</a><button class="chip" id="grid-toggle" aria-controls="all-shots" aria-expanded="false">Shot index</button></div>
+ </div>
+ <div id="all-shots" hidden aria-label="All 31 shots">
+ {% for c in cameras %}<a href="#{{ c.slug }}"><img src="../thumbs/{{ c.slug }}.webp" alt="" loading="lazy" width="308" height="140"><strong>{{ '%02d'|format(c.number) }}</strong> {{ c.title }}</a>{% endfor %}
+ </div>
+ <div class="camera-reader">
+  <div class="print-room">
+   <figure class="proof" id="camera-proof">
+    <div class="comparison" style="--split:44%">
+      <img class="back" id="original" src="../camera/jewel.webp" alt="{{ cameras[0].alt }}" width="1232" height="560">
+      <img class="front" id="model" src="../camera/jewel-model.webp" alt="A matte model of the bead and the plants behind it." width="1232" height="560">
+      <span class="edge" aria-hidden="true"><i>‹ ›</i></span>
+      <input type="range" min="0" max="100" value="44" aria-label="Drag right to see the model or left to see the finished shot">
+    </div>
+   </figure>
+   <div id="loop-stage" hidden></div>
+   <div class="camera-tools tools">
+     <div class="seg" role="group" aria-label="Choose a view">
+     <button aria-pressed="false" data-split="100">Model</button><button aria-pressed="true" data-split="44">Compare</button><button aria-pressed="false" data-split="0">Photograph</button>
+     </div>
+     <div class="tools"><button id="loop" class="gold-button" aria-pressed="false">Loop shot</button><button class="chip" id="sound" aria-pressed="false" hidden>Sound off</button></div>
+   </div>
+   <div class="reader-end"><span id="instruction">Drag across the picture to reveal the set.</span><a id="full-frame" href="../camera/jewel.webp" data-photo data-alt="{{ cameras[0].alt }}">Open still ↗</a></div>
+   <div id="frame-strip" class="tools" hidden><button class="chip" id="frame-back" aria-label="One frame back">−1</button><button class="chip" id="pause-loop">Pause</button><input type="range" aria-label="Shot frame" id="frame" min="1" max="241" value="51"><button class="chip" id="frame-next" aria-label="One frame forward">+1</button><output id="at-frame" for="frame">00051</output></div>
+  </div>
+  <section class="slate" aria-labelledby="shot-title">
+   <p class="kicker" id="shot-count">Shot 01 / 31</p>
+   <h2 id="shot-title" aria-live="polite">{{ cameras[0].title }}</h2>
+   <p id="shot-note">{{ cameras[0].note }}</p>
+   <dl id="shot-facts"></dl>
+   <p class="details" id="objects"></p>
+   <div class="tools"><a id="screen-shot" class="moment" data-film="feature" href="{{ youtube }}"><span class="play-mark"></span>Watch from <span id="shot-start">0:00</span></a><a href="../listen/index.html#jewel" id="listen-cue">Listen here →</a><a id="set-file" href="../sets/jewel.blend" download>Blender set ↓</a></div>
+  </section>
+ </div>
+ <div class="strip-head"><span class="kicker">The cut &nbsp; / &nbsp; 24 fps</span><div class="tools"><button class="arrow" id="prev" aria-label="Previous shot">←</button><span id="position">01 / 31</span><button class="arrow" id="next" aria-label="Next shot">→</button></div></div>
+ <nav class="light-table" aria-label="Choose a shot">
+ {% for c in cameras %}
+ <a href="#{{ c.slug }}" data-shot="{{ c.slug }}"><img src="../thumbs/{{ c.slug }}.webp" width="308" height="140" alt=""><span>{{ '%02d'|format(c.number) }} &nbsp; {{ c.title }}</span></a>
+ {% endfor %}
+ </nav>
+ <details class="fine-print"><summary>About these photographs and the local player</summary>
+ <p>The left exposure is the saved Blender scene with a matte surface and studio lighting. Motion blur, focus blur, mist and distant rain have been lifted. In the underwater shot the surface has been lifted too. The right exposure is the matching unlettered camera frame before the final vignette. Apertures are converted to physical f-numbers for a set measured in millimetres.</p>
+ <p>Loop shot requests just the selected take online. Offline it reads the film on disk. Both use the edit’s frame numbers, so you can step through the impact or compare the focus pull. Use the left and right arrow keys outside the controls to change shots. The time display uses minutes, seconds and frames.</p></details>
+ <noscript><p>For all 31 comparisons, open <a href="../print/{{ pdfs.camera }}">the camera book PDF</a>.</p></noscript>
+</div>
+{% endblock %}

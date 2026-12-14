@@ -1,0 +1,5 @@
+line-length = 108
+target-version = "py313"
+
+[format]
+quote-style = "preserve"

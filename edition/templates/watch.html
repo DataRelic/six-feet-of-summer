@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "components.html" import hero,related with context %}
+{% block colour %}night{% endblock %}
+{% block body %}
+{{ hero() }}
+<div class="wide-page">
+ <div class="screen-bar">
+  <div><h2>Six Feet of Summer</h2><p>3:00 &nbsp; · &nbsp; Stereo &nbsp; · &nbsp; No dialogue</p></div>
+  <div class="tools">
+   <a href="{{ youtube }}">YouTube ↗</a>
+   <a data-film="feature" data-local href="../media/SixFeetOfSummer.mp4">Play MP4</a>
+   <a href="../media/SixFeetOfSummer.mp4" download>Download film</a>
+   <a href="../media/SixFeetOfSummer.en.vtt" download>Sound captions</a>
+  </div>
+ </div>
+ <p class="small note">Play film opens YouTube on request. For the 1,232 × 560 film with English sound captions, choose Play MP4. The picture contains lightning and rapid camera movement.</p>
+ <h2 class="section-title">After the screening</h2>
+ {{ related() }}
+ <p><a href="../after/index.html">Read about the ending &nbsp; →</a></p>
+</div>
+{% endblock %}

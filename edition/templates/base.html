@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a201e">
+  <title>{% if slug %}{{ title }} · {% endif %}Six Feet of Summer{% if not slug %} · A film by Astra{% endif %}</title>
+  <meta name="description" content="A bumblebee in a summer storm. A three-minute film by Astra, set to Vivaldi. Watch the chase, read the illustrated journal and explore the cameras and sound.">
+  <meta property="og:title" content="Six Feet of Summer{% if slug %} · {{ title }}{% endif %}">
+  <meta property="og:description" content="{{ lede }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ root }}art/share.jpg">
+  <meta property="og:image:alt" content="A bumblebee rising out of a crown of water.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="{{ root }}art/icon.png">
+  <link rel="stylesheet" href="{{ root }}ui/summer.css">
+  <script defer src="{{ root }}ui/captions.js"></script>
+  <script defer src="{{ root }}ui/summer.js"></script>
+  {% block head %}{% endblock %}
+</head>
+<body class="page-{{ slug or 'journal' }} {% block colour %}{% endblock %}" data-page="{{ slug or 'journal' }}" data-root="{{ root }}" data-video="{{ youtube_id }}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+ <div class="bar">
+  <a class="identity" href="{{ root }}index.html"><img src="{{ root }}art/bee.png" alt="" width="56" height="29"><span>Six Feet <i>of</i> Summer</span></a>
+  <button class="menu-trigger" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+  <nav id="navigation" aria-label="Main">
+  {% for key,label in [('','Journal'),('story','Picture story'),('camera-book','Camera book'),('listen','Listening room'),('screening-room','Archive')] %}
+    <a href="{{ root }}{{ key + '/' if key else '' }}index.html"{% if slug==key %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+  </nav>
+  <a class="mast-film" href="{{ root }}watch/index.html" data-film="feature"><span class="play-mark"></span>Watch<span class="wide"> film</span></a>
+ </div>
+ <div class="read-line"></div>
+</header>
+<main id="main" tabindex="-1">{% block body %}{% endblock %}</main>
+<footer class="foot">
+ <div class="foot-inner">
+  <div class="imprint"><a href="{{ root }}index.html"><img loading="lazy" width="76" height="40" src="{{ root }}art/bee.png" alt="Six Feet of Summer, journal home"></a><span>A film by Astra<br>Produced by DataRelic</span></div>
+  <nav aria-label="Further reading">
+    <a href="{{ root }}watch/index.html">Film page</a><a href="{{ root }}brief/index.html">The brief</a><a href="{{ root }}production/index.html">Production</a><a href="{{ root }}credits/index.html">Sources &amp; credits</a><a href="{{ repo }}">GitHub ↗</a><a href="#top">Top ↑</a>
+  </nav>
+ </div>
+ <small>Vivaldi · <i>L’estate</i>, RV 315 · III. Presto &nbsp; / &nbsp; John Harrison, violin · Wichita State University Chamber Players · Robert Turizziani, conductor<br>
+ <a href="{{ recording }}">Recording © John Harrison</a> · <a href="{{ license }}">CC BY-SA 4.0</a> · Synchronised to animation, resampled and mixed with original garden sound. <a href="{{ root }}credits/index.html#music">Full credit</a></small>
+</footer>
+<dialog id="theatre" class="overlay" aria-labelledby="screen-name">
+ <div class="dialog-line"><strong id="screen-name">Six Feet of Summer</strong><button type="button" data-close>Close <span aria-hidden="true">×</span></button></div>
+ <div id="screen"></div>
+ <div class="dialog-options">
+  <button id="switch" class="chip">Play MP4</button>
+  <a id="external" href="{{ youtube }}" target="_blank" rel="noopener">Open YouTube ↗</a>
+  <a id="captions" href="{{ root }}media/SixFeetOfSummer.en.vtt" download>Sound captions</a>
+  <span id="screen-note"></span>
+ </div>
+</dialog>
+<dialog id="loupe" class="overlay" aria-labelledby="detail-name">
+ <div class="dialog-line"><strong id="detail-name">Photograph</strong><button type="button" data-close>Close <span aria-hidden="true">×</span></button></div>
+ <div class="loupe-scroll"></div>
+ <div class="dialog-options"><button type="button" id="detail-size" class="chip">Actual size</button><a id="detail-file" download>Save photograph</a></div>
+</dialog>
+</body>
+</html>

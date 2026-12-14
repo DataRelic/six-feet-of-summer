@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block colour %}night{% endblock %}
+{% block head %}<script defer src="../ui/plates.js"></script><script defer src="../ui/music.js"></script><script defer src="../ui/roll.js"></script><script defer src="../ui/listen.js"></script>{% endblock %}
+{% block body %}
+<div class="wide-page desk">
+ <div class="album-head"><h1>The listening room</h1><a href="../records/harrison.csv" download>Performance map ↓</a></div>
+ <div class="booth">
+  <div class="passage-picture"><img id="cue-photo" src="../camera/jewel.webp" width="1232" height="560" alt="{{ cameras[0].alt }}"><a id="cue-caption" href="../camera-book/index.html#jewel">01 · The world inside ↗</a></div>
+  <div class="passage">
+   <div class="tools"><button class="arrow" id="rewind" aria-label="Previous passage">←</button>
+   <select aria-label="Choose passage" id="cue">{% for c in clock.sections %}<option value="{{ c.slug }}">{{ '%02d'|format(loop.index) }} &nbsp; {{ c.title }}</option>{% endfor %}</select>
+   <button class="arrow" id="forward" aria-label="Next passage">→</button></div>
+   <p id="listening-note">{{ clock.sections[0].note }}</p>
+   <div class="seg" aria-label="Choose the sound mix" role="group">
+    {% for key,name in [('mix','Film mix'),('strings','Orchestra'),('rain','Garden')] %}<button data-mix="{{ key }}" aria-pressed="{{ 'true' if key=='mix' else 'false' }}">{{ name }}</button>{% endfor %}
+   </div>
+   <p id="mix-tip" class="small">Change tracks while the passage plays.</p>
+  </div>
+ </div>
+ <div class="transport">
+  <button class="gold-button" id="play-audio" aria-pressed="false">Play</button>
+  <output id="time" for="seek">0:00</output>
+  <div class="wave" aria-label="Full performance">
+   <canvas id="waveform" aria-hidden="true"></canvas>
+   <input type="range" id="seek" value="0" min="0" max="180" step="0.01" aria-label="Seek through the film">
+  </div>
+  <span>3:00</span><button class="chip" id="loop-passage" aria-pressed="false">Loop passage</button>
+ </div>
+ <div class="chart">
+  <div class="chart-key"><div class="tools"><span class="solo">Violin</span><span class="bass">Bass attacks</span></div><span id="bar-no">Before the first entry</span></div>
+  <canvas id="score" role="img" aria-label="A moving strip of the upper violin line and low string attacks, with a stationary gold playhead."></canvas>
+  <div class="chart-key"><div class="tools"><button class="chip" id="prior-bar" aria-label="Previous bar">− Bar</button><button class="chip" id="next-bar" aria-label="Next bar">+ Bar</button></div>
+   <span id="pitch">Garden alone</span>
+  </div>
+ </div>
+ <p class="small" role="status" id="audio-state">16 passages &nbsp; · &nbsp; Two lossless stereo tracks &nbsp; · &nbsp; 48 kHz</p>
+ <details class="fine-print"><summary>Take the music and the garden with you</summary>
+ <p>Three stereo listening copies. Each follows the full three minutes of the film, including the silences. If you start with the orchestra alone, wait for the first entry at ten seconds.</p>
+ <div class="tools links">{% for key,name in [('mix','Film mix'),('strings','Orchestra'),('rain','Garden')] %}
+ <a href="../audio/{{ key }}.m4a" download="Six Feet of Summer - {{ name }}.m4a">{{ name }} · {{ filesize('audio/'+key+'.m4a') }} ↓</a>{% endfor %}</div>
+ <p class="small">M4A · AAC stereo · 48 kHz · <a href="../credits/index.html#music">Music credits and terms</a></p>
+ </details>
+ <details class="fine-print"><summary>How to follow the music</summary>
+ <p>Choose a passage or drag across the waveform. The photograph changes at each cut. A gold line follows the upper part of the written violin line. Short marks below it show the low string attacks. The bar numbers follow this performance, including its pauses.</p>
+ <p>The sound comes from two real stereo tracks. Orchestra plays the live recording. Garden plays the weather, wings and other effects. Film mix adds them back together. The diagram comes from a reduction of the printed music, with twelve marks per bar. Individual instruments cannot be isolated from the concert recording.</p>
+ <p><a href="../credits/index.html#score-and-timing">Score and timing credits</a> · <a href="../after/index.html#tea">After the film, listen for four drops of tea</a></p></details>
+ <noscript><a href="../media/SixFeetOfSummer.mp4">Play the complete film with sound</a></noscript>
+</div>
+{% endblock %}

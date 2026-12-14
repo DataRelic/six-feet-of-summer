@@ -1,0 +1,61 @@
+{% macro hero() %}
+<section class="cover" aria-labelledby="film-title">
+ <img class="negative" src="{{ root }}art/coronet.webp" srcset="{{ root }}art/coronet-960.webp 960w, {{ root }}art/coronet-1920.webp 1920w, {{ root }}art/coronet.webp 3840w" sizes="(max-width: 740px) 128vw, 100vw" alt="A bumblebee clears a crown of spray. A second drop hangs over the leaf." width="3840" height="1746" fetchpriority="high">
+ <div class="legend">
+  <img class="seal" src="{{ root }}art/bee.png" alt="" width="150" height="78">
+  <h1 id="film-title"><span>Six Feet</span> <em>of</em> <span>Summer</span></h1>
+  <p>A film by Astra</p>
+  <a class="ticket" data-film="feature" href="{{ youtube }}"><span class="play-mark"></span>Play film <span class="duration">3:00</span></a>
+ </div>
+</section>
+{% endmacro %}
+
+{% macro still(name,caption='') %}
+<figure class="plate">
+ <a data-photo href="{{ root }}{{ picture(name) }}">
+ <img src="{{ root }}{{ picture(name) }}" loading="lazy" alt="{{ alt(name) }}" width="1232" height="560">
+ <span class="expand" aria-hidden="true">⤢</span></a>
+ {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>
+{% endmacro %}
+
+{% macro comparison(before,after,caption,name,first='First test',second='Revision') %}
+<figure class="proof">
+ <div class="comparison" style="--split:49%">
+  <img class="back" src="{{ root }}{{ picture(after) }}" alt="{{ alt(after) }}" width="1232" height="560" loading="lazy">
+  <img class="front" src="{{ root }}{{ picture(before) }}" alt="{{ alt(before) }}" width="1232" height="560" loading="lazy">
+  <span class="edge" aria-hidden="true"><i>‹ ›</i></span>
+  <input type="range" min="0" max="100" value="49" aria-label="Compare {{ name }}. Move right to show more of the first picture.">
+ </div>
+ <div class="split-notes"><a data-photo href="{{ root }}{{ picture(before) }}" data-alt="{{ alt(before) }}">{{ first }} ↗</a><span>Drag to compare</span><a data-photo href="{{ root }}{{ picture(after) }}" data-alt="{{ alt(after) }}">{{ second }} ↗</a></div>
+ <figcaption>{{ caption }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro workprint(key,caption='') %}
+{% set name, time, length, still_name, note=dailies[key] %}
+<figure class="clip">
+ <a href="{{ root }}media/{{ key }}.mp4" data-film="{{ key }}" data-title="{{ name }}" aria-label="Play {{ name }}, {{ length }}">
+ <img loading="lazy" alt="{{ alt(still_name) }}" src="{{ root }}{{ picture(still_name) }}" width="1232" height="560">
+ <span class="clip-title"><span class="disc"><span class="play-mark"></span></span>{{ name }} <small>{{ length }}</small></span>
+ </a>
+ <figcaption>{{ caption or note }}</figcaption>
+</figure>
+{% endmacro %}
+
+{% macro volume(key) %}
+<a class="volume" href="{{ root }}print/{{ pdfs[key] }}" type="application/pdf">
+ <img src="{{ root }}art/{{ key }}-book.jpg" alt="" loading="lazy" width="530" height="398">
+ <span class="kicker">{{ {'story':'Picture story','field':'Production diary','camera':'Camera studies'}[key] }}</span>
+ <strong>{{ rack[key] }}</strong>
+ <span class="details">{{ {'story':16,'field':28,'camera':36}[key] }} pages &nbsp; · &nbsp; PDF &nbsp; · &nbsp; {{ filesize('print/'+pdfs[key]) }} &nbsp; ↗</span>
+</a>
+{% endmacro %}
+
+{% macro related() %}
+<div class="trio features">
+ {% for path,name,im,desc in [('story/','The picture story','hair','A journey home in fourteen pictures.'),('camera-book/#coronet','The camera book','impact','Unpaint the rain, frame by frame.'),('listen/#towers','The listening room','bend','Give the garden a solo.')] %}
+ <a href="{{ root }}{{ path|replace('/#','/index.html#') }}{% if '#' not in path %}index.html{% endif %}"><img src="{{ root }}{{ picture(im) }}" loading="lazy" alt="" width="616" height="280"><strong>{{ name }} <span>→</span></strong><p>{{ desc }}</p></a>
+ {% endfor %}
+</div>
+{% endmacro %}

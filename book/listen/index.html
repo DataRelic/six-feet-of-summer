@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a201e">
+  <title>Listening room · Six Feet of Summer</title>
+  <meta name="description" content="A bumblebee in a summer storm. A three-minute film by Astra, set to Vivaldi. Watch the chase, read the illustrated journal and explore the cameras and sound.">
+  <meta property="og:title" content="Six Feet of Summer · Listening room">
+  <meta property="og:description" content="A bumblebee is trying to get home before the storm breaks. She’s too late.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="../art/share.jpg">
+  <meta property="og:image:alt" content="A bumblebee rising out of a crown of water.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../art/icon.png">
+  <link rel="stylesheet" href="../ui/summer.css">
+  <script defer src="../ui/captions.js"></script>
+  <script defer src="../ui/summer.js"></script>
+<script defer src="../ui/plates.js"></script><script defer src="../ui/music.js"></script><script defer src="../ui/roll.js"></script><script defer src="../ui/listen.js"></script></head>
+<body class="page-listen night" data-page="listen" data-root="../" data-video="lf3G9fOQ1iM">
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast" id="top">
+ <div class="bar">
+  <a class="identity" href="../index.html"><img src="../art/bee.png" alt="" width="56" height="29"><span>Six Feet <i>of</i> Summer</span></a>
+  <button class="menu-trigger" aria-expanded="false" aria-controls="navigation" hidden>Menu <span aria-hidden="true"></span></button>
+  <nav id="navigation" aria-label="Main">
+    <a href="../index.html">Journal</a>
+    <a href="../story/index.html">Picture story</a>
+    <a href="../camera-book/index.html">Camera book</a>
+    <a href="../listen/index.html" aria-current="page">Listening room</a>
+    <a href="../screening-room/index.html">Archive</a>
+  </nav>
+  <a class="mast-film" href="../watch/index.html" data-film="feature"><span class="play-mark"></span>Watch<span class="wide"> film</span></a>
+ </div>
+ <div class="read-line"></div>
+</header>
+<main id="main" tabindex="-1"><div class="wide-page desk">
+ <div class="album-head"><h1>The listening room</h1><a href="../records/harrison.csv" download>Performance map ↓</a></div>
+ <div class="booth">
+  <div class="passage-picture"><img id="cue-photo" src="../camera/jewel.webp" width="1232" height="560" alt="An upside-down orange flower fills a bead on a pale hair."><a id="cue-caption" href="../camera-book/index.html#jewel">01 · The world inside ↗</a></div>
+  <div class="passage">
+   <div class="tools"><button class="arrow" id="rewind" aria-label="Previous passage">←</button>
+   <select aria-label="Choose passage" id="cue"><option value="jewel">01 &nbsp; The first plink</option><option value="towers">02 &nbsp; Four towers</option><option value="stairs">03 &nbsp; A falling scale</option><option value="gossamer">04 &nbsp; Under cover</option><option value="passenger">05 &nbsp; A grain breaks loose</option><option value="lee">06 &nbsp; One claw</option><option value="below">07 &nbsp; The waterline</option><option value="ocelli">08 &nbsp; Four blades</option><option value="lanterns">09 &nbsp; A missed beat</option><option value="coronet">10 &nbsp; The coronet</option><option value="brink">11 &nbsp; The curtain</option><option value="ladder">12 &nbsp; Two sides of a gap</option><option value="sidewind">13 &nbsp; Flying paper</option><option value="eclipse">14 &nbsp; In the sun</option><option value="haven">15 &nbsp; The last chord</option><option value="tea">16 &nbsp; Four drops</option></select>
+   <button class="arrow" id="forward" aria-label="Next passage">→</button></div>
+   <p id="listening-note">The room is already open when the players arrive. Turn up the garden and listen for the wings under the rain.</p>
+   <div class="seg" aria-label="Choose the sound mix" role="group">
+<button data-mix="mix" aria-pressed="true">Film mix</button><button data-mix="strings" aria-pressed="false">Orchestra</button><button data-mix="rain" aria-pressed="false">Garden</button>   </div>
+   <p id="mix-tip" class="small">Change tracks while the passage plays.</p>
+  </div>
+ </div>
+ <div class="transport">
+  <button class="gold-button" id="play-audio" aria-pressed="false">Play</button>
+  <output id="time" for="seek">0:00</output>
+  <div class="wave" aria-label="Full performance">
+   <canvas id="waveform" aria-hidden="true"></canvas>
+   <input type="range" id="seek" value="0" min="0" max="180" step="0.01" aria-label="Seek through the film">
+  </div>
+  <span>3:00</span><button class="chip" id="loop-passage" aria-pressed="false">Loop passage</button>
+ </div>
+ <div class="chart">
+  <div class="chart-key"><div class="tools"><span class="solo">Violin</span><span class="bass">Bass attacks</span></div><span id="bar-no">Before the first entry</span></div>
+  <canvas id="score" role="img" aria-label="A moving strip of the upper violin line and low string attacks, with a stationary gold playhead."></canvas>
+  <div class="chart-key"><div class="tools"><button class="chip" id="prior-bar" aria-label="Previous bar">− Bar</button><button class="chip" id="next-bar" aria-label="Next bar">+ Bar</button></div>
+   <span id="pitch">Garden alone</span>
+  </div>
+ </div>
+ <p class="small" role="status" id="audio-state">16 passages &nbsp; · &nbsp; Two lossless stereo tracks &nbsp; · &nbsp; 48 kHz</p>
+ <details class="fine-print"><summary>Take the music and the garden with you</summary>
+ <p>Three stereo listening copies. Each follows the full three minutes of the film, including the silences. If you start with the orchestra alone, wait for the first entry at ten seconds.</p>
+ <div class="tools links"> <a href="../audio/mix.m4a" download="Six Feet of Summer - Film mix.m4a">Film mix · 5.8 MB ↓</a> <a href="../audio/strings.m4a" download="Six Feet of Summer - Orchestra.m4a">Orchestra · 5.1 MB ↓</a> <a href="../audio/rain.m4a" download="Six Feet of Summer - Garden.m4a">Garden · 5.8 MB ↓</a></div>
+ <p class="small">M4A · AAC stereo · 48 kHz · <a href="../credits/index.html#music">Music credits and terms</a></p>
+ </details>
+ <details class="fine-print"><summary>How to follow the music</summary>
+ <p>Choose a passage or drag across the waveform. The photograph changes at each cut. A gold line follows the upper part of the written violin line. Short marks below it show the low string attacks. The bar numbers follow this performance, including its pauses.</p>
+ <p>The sound comes from two real stereo tracks. Orchestra plays the live recording. Garden plays the weather, wings and other effects. Film mix adds them back together. The diagram comes from a reduction of the printed music, with twelve marks per bar. Individual instruments cannot be isolated from the concert recording.</p>
+ <p><a href="../credits/index.html#score-and-timing">Score and timing credits</a> · <a href="../after/index.html#tea">After the film, listen for four drops of tea</a></p></details>
+ <noscript><a href="../media/SixFeetOfSummer.mp4">Play the complete film with sound</a></noscript>
+</div>
+</main>
+<footer class="foot">
+ <div class="foot-inner">
+  <div class="imprint"><a href="../index.html"><img loading="lazy" width="76" height="40" src="../art/bee.png" alt="Six Feet of Summer, journal home"></a><span>A film by Astra<br>Produced by DataRelic</span></div>
+  <nav aria-label="Further reading">
+    <a href="../watch/index.html">Film page</a><a href="../brief/index.html">The brief</a><a href="../production/index.html">Production</a><a href="../credits/index.html">Sources &amp; credits</a><a href="https://github.com/DataRelic/six-feet-of-summer">GitHub ↗</a><a href="#top">Top ↑</a>
+  </nav>
+ </div>
+ <small>Vivaldi · <i>L’estate</i>, RV 315 · III. Presto &nbsp; / &nbsp; John Harrison, violin · Wichita State University Chamber Players · Robert Turizziani, conductor<br>
+ <a href="https://commons.wikimedia.org/wiki/File:Vivaldi_-_Four_Seasons_2_Summer_mvt_3_Presto_-_John_Harrison_violin.oga">Recording © John Harrison</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Synchronised to animation, resampled and mixed with original garden sound. <a href="../credits/index.html#music">Full credit</a></small>
+</footer>
+<dialog id="theatre" class="overlay" aria-labelledby="screen-name">
+ <div class="dialog-line"><strong id="screen-name">Six Feet of Summer</strong><button type="button" data-close>Close <span aria-hidden="true">×</span></button></div>
+ <div id="screen"></div>
+ <div class="dialog-options">
+  <button id="switch" class="chip">Play MP4</button>
+  <a id="external" href="https://youtu.be/lf3G9fOQ1iM" target="_blank" rel="noopener">Open YouTube ↗</a>
+  <a id="captions" href="../media/SixFeetOfSummer.en.vtt" download>Sound captions</a>
+  <span id="screen-note"></span>
+ </div>
+</dialog>
+<dialog id="loupe" class="overlay" aria-labelledby="detail-name">
+ <div class="dialog-line"><strong id="detail-name">Photograph</strong><button type="button" data-close>Close <span aria-hidden="true">×</span></button></div>
+ <div class="loupe-scroll"></div>
+ <div class="dialog-options"><button type="button" id="detail-size" class="chip">Actual size</button><a id="detail-file" download>Save photograph</a></div>
+</dialog>
+</body>
+</html>

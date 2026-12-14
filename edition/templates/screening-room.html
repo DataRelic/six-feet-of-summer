@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "components.html" import workprint,volume,related with context %}
+{% block body %}
+<div class="wide-page">
+ <div class="shelf-head">
+ <div><p class="kicker">The collection &nbsp; · &nbsp; Six Feet of Summer</p>
+ <h1>The screening room</h1>
+ <p class="deck">Three minutes on screen. The dailies, working sets and books from the making of the film.</p>
+ <div class="tools"><a class="ticket" data-film="feature" href="{{ youtube }}"><span class="play-mark"></span>Play film <span class="duration">3:00</span></a><a href="../watch/index.html">Film &amp; captions →</a></div></div>
+ <a class="poster" href="{{ youtube }}" data-film="feature"><img src="../art/cover.jpg" alt="{{ alt('cover') }}" width="1760" height="800"></a>
+ </div>
+ <section id="books"><h2 class="section-title">The three books</h2>
+ <p>Download the illustrated editions to keep. Each includes the ending.</p>
+ <div class="trio volumes">{% for key in ['story','field','camera'] %}{{ volume(key) }}{% endfor %}</div>
+ </section>
+ <section id="workprints"><h2 class="section-title">The first screenings</h2>
+ <p>These are the three clips sent from the edit on 13 December. The lighting, wing movement and mix were still changing.</p>
+ <div class="trio dailies">{% for key,info in dailies.items() %}
+ <div id="{{ key }}"><h3><time>{{ info[1] }}</time> {{ info[0] }}</h3>
+ {{ workprint(key) }}
+ <p class="small"><a href="../media/{{ key }}.mp4" download>MP4 · {{ filesize('media/'+key+'.mp4') }}</a> &nbsp; / &nbsp; <a href="../media/{{ key }}.en.vtt" download>Captions</a></p></div>{% endfor %}
+ </div></section>
+ <section id="sets"><h2 class="section-title">Open the sets</h2>
+ <p>Open a file in Blender 5.2 LTS. Press <kbd>Space</kbd> to play and <kbd>Numpad 0</kbd> to leave or return to the camera. The Video Sequencer holds two packed stereo tracks. Try muting the orchestra.</p>
+ <div class="trio sets">{% for key,name in samples.items() %}
+ <a href="../sets/{{ key }}.blend" download><img src="../camera/{{ key }}-model.webp" loading="lazy" alt="" width="616" height="280">
+ <strong>{{ name }}</strong><span class="details">Blender · {{ filesize('sets/'+key+'.blend') }} ↓</span></a>{% endfor %}</div>
+ <a class="text-link" href="../production/index.html">Build all 31 scenes from source &nbsp; →</a></section>
+ <section id="photographs"><h2 class="section-title">The stills drawer</h2>
+ <p>Open a photograph at its full size or save a copy.</p>
+ <div class="trio stills">{% for name,label in [('glass','A little world'),('basket','Heavy with gold'),('grain','A traveller'),('under','From below'),('white','The clock'),('coronet','The coronet'),('window','Twelve steps'),('burst','Flying paper'),('black','The last eight notes')] %}
+ <a data-photo href="../{{ picture(name) }}"><img src="../{{ picture(name) }}" loading="lazy" width="616" height="280" alt="{{ 'The bee rises over a crown of rain.' if name=='coronet' else alt(name) }}"><strong>{{ label }} <span>↗</span></strong></a>{% endfor %}</div></section>
+ <section><h2 class="section-title">On the workbench</h2>
+ <div class="tools links"><a href="../brief/index.html">Original invitation</a><a href="../production/index.html">Production record</a><a href="../credits/index.html">Credits &amp; sources</a><a href="{{ repo }}">GitHub ↗</a></div></section>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+# Machine-specific configuration and credentials
+.env
+.env.*
+!.env.example
+.local/
+.venv/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Blender backups and regenerated simulation data
+*.blend[0-9]*
+*.blend@
+blendcache_*/
+*.bphys
+
+# Local production material. Keep authored scenes and scripts trackable.
+/scratch/
+/renders/
+/cache/
+/exports/
+/local-media/
+/tmp/
+/output/

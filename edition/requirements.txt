@@ -1,0 +1,8 @@
+-r ../requirements.txt
+Brotli==1.2.1
+fonttools==4.63.0
+Jinja2==3.1.6
+Markdown==3.10.2
+playwright==1.65.2
+pypdf==7.1.1
+reportlab==5.1.3
